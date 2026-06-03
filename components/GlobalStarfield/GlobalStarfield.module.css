@@ -1,0 +1,15 @@
+.canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: #f0f4ff;
+  pointer-events: none;
+  will-change: transform, opacity;
+}

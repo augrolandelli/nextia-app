@@ -1,0 +1,52 @@
+/* ── Section anchors ───────────────────────────────────────────── */
+.section {
+  min-height: 100vh;
+  scroll-margin-top: 90px;
+}
+
+/* ── Casos de uso CTA ───────────────────────────────────────────── */
+.casosWrapper {
+  display: flex;
+  justify-content: center;
+  padding: 2.5rem 1rem 3.5rem;
+}
+
+.casosBtn {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #fff;
+  padding: 0.85rem 2.25rem;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+
+  background: linear-gradient(
+    135deg,
+    var(--color-sky) 0%,
+    var(--color-blue) 100%
+  );
+  box-shadow:
+    0 2px 16px rgba(0, 159, 227, 0.4),
+    0 1px 0 rgba(255, 255, 255, 0.15) inset;
+
+  transition:
+    transform var(--transition-base),
+    box-shadow var(--transition-base),
+    filter var(--transition-base);
+}
+
+.casosBtn:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 28px rgba(0, 159, 227, 0.55),
+    0 1px 0 rgba(255, 255, 255, 0.2) inset;
+  filter: brightness(1.1);
+}
+
+.casosBtn:active {
+  transform: translateY(0);
+}

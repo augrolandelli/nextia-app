@@ -1,0 +1,115 @@
+/* ─── Google Fonts ──────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+/* ─── Design Tokens ─────────────────────────────────────────────── */
+:root {
+  /* Brand palette */
+  --color-sky:       #009FE3;
+  --color-blue:      #1D71B8;
+  --color-indigo:    #29235C;
+  --color-void:      #01031D;
+
+  /* Semantic */
+  --color-bg:        var(--color-void);
+  --color-surface:   rgba(13, 16, 53, 0.55);
+  --color-surface-2: rgba(41, 35, 92, 0.25);
+  --color-border:    rgba(0, 159, 227, 0.15);
+  --color-text:      #F0F4FF;
+  --color-text-muted:#8A9CC5;
+  --color-accent:    var(--color-sky);
+
+  /* Typography */
+  --font-display: 'Orbitron', sans-serif;
+  --font-body:    'Outfit', sans-serif;
+
+  /* Spacing */
+  --spacing-section: clamp(3rem, 6vw, 6rem);
+  --nav-height: 72px;
+
+  /* Shape */
+  --radius-pill: 9999px;
+  --radius-card: 16px;
+  --radius-sm:   8px;
+
+  /* Motion */
+  --transition-base: 220ms ease;
+  --transition-slow: 400ms ease;
+
+  /* Glow */
+  --glow-sky:  0 0 24px rgba(0, 159, 227, 0.35);
+  --glow-blue: 0 0 32px rgba(29, 113, 184, 0.4);
+
+  /* Mouse position — defaults to center; updated by MouseTracker */
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+  --x: 0;
+  --y: 0;
+  --xp: 0.5;
+  --yp: 0.5;
+}
+
+/* ─── Reset ─────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color-scheme: dark;
+  height: 100%;
+}
+
+/* ─── Body: gradient background + mouse-following light ─────────── */
+body {
+  min-height: 100%;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-x: hidden;
+
+  /*
+   * Layer 1: mouse-following radial spotlight (fixed, follows viewport cursor)
+   * Layer 2: slow vertical colour journey — deep indigo top → void mid → faint blue bottom
+   *          gives each section a subtly different atmospheric tone as you scroll
+   */
+  background-color: var(--color-void);
+  background-image:
+    radial-gradient(
+      800px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+      rgba(29, 113, 184, 0.11) 0%,
+      rgba(0, 159, 227, 0.04) 40%,
+      transparent 70%
+    );
+
+  background-size: 100% 100%;
+  background-attachment: fixed;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img, svg {
+  display: block;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+}
+
+/* ─── Stacking — content sits above the fixed starfield ─────────── */
+body > nav,
+body > header,
+body > main,
+body > footer {
+  position: relative;
+  z-index: 1;
+}

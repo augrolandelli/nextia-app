@@ -1,0 +1,344 @@
+/* ─── RoadmapSection — Sticky scroll ────────────────────────────── */
+.section {
+  /* No padding here — the scroll container handles vertical space */
+}
+
+/* ── Scroll container: 300vh = ~75vh scroll per step ─────────────── */
+.scrollContainer {
+  height: 300vh;
+  position: relative;
+}
+
+/* ── Sticky panel ─────────────────────────────────────────────────── */
+.sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2.5rem;
+  padding: 0 clamp(1.5rem, 5vw, 6rem);
+  overflow: hidden;
+}
+
+/* ── Header ───────────────────────────────────────────────────────── */
+.header {
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-sky);
+  border: 1px solid rgba(0, 159, 227, 0.3);
+  padding: 0.35em 1em;
+  border-radius: var(--radius-pill);
+  margin-bottom: 0.75rem;
+}
+
+.title {
+  font-size: clamp(1.6rem, 3.5vw, 2.5rem);
+  font-weight: 800;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.accent {
+  background: linear-gradient(90deg, var(--color-sky) 0%, var(--color-blue) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Main layout ─────────────────────────────────────────────────── */
+.layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 3rem;
+  width: 100%;
+  max-width: 900px;
+  align-items: start;
+}
+
+/* ── Left: timeline ──────────────────────────────────────────────── */
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding-left: 28px; /* space for the line */
+}
+
+/* Vertical track line */
+.lineTrack {
+  position: absolute;
+  left: 13px;
+  top: 14px; /* center of first icon */
+  bottom: 14px;
+  width: 2px;
+  background: rgba(0, 159, 227, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+/* Animated fill */
+.lineFill {
+  width: 100%;
+  background: linear-gradient(
+    180deg,
+    var(--color-sky) 0%,
+    var(--color-blue) 100%
+  );
+  border-radius: 2px;
+  transform-origin: top;
+}
+
+/* ── Timeline node ───────────────────────────────────────────────── */
+.node {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.75rem 0;
+  cursor: default;
+  transition: all 0.4s ease;
+}
+
+.nodeIconWrap {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.4s ease;
+  z-index: 1;
+}
+
+.nodePulse {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 159, 227, 0.3);
+  animation: pulseBorder 2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes pulseBorder {
+  0%, 100% { opacity: 0.8; transform: scale(1); }
+  50%       { opacity: 0;   transform: scale(1.4); }
+}
+
+.nodeText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  transition: all 0.4s ease;
+}
+
+.nodeWeek {
+  font-family: var(--font-display);
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  transition: color 0.4s ease;
+}
+
+.nodeTitle {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: color 0.4s ease;
+}
+
+/* Node states */
+.nodeActive .nodeIconWrap {
+  background: rgba(0, 159, 227, 0.15);
+  border: 1px solid rgba(0, 159, 227, 0.5);
+  color: var(--color-sky);
+  width: 32px;
+  height: 32px;
+  box-shadow: 0 0 16px rgba(0, 159, 227, 0.3);
+}
+.nodeActive .nodeWeek  { color: var(--color-sky); opacity: 0.8; }
+.nodeActive .nodeTitle { color: var(--color-text); font-size: 0.95rem; }
+
+.nodePast .nodeIconWrap {
+  background: rgba(0, 159, 227, 0.08);
+  border: 1px solid rgba(0, 159, 227, 0.2);
+  color: var(--color-sky);
+  opacity: 0.7;
+}
+.nodePast .nodeWeek  { color: var(--color-text-muted); opacity: 0.5; }
+.nodePast .nodeTitle { color: var(--color-text-muted); }
+
+.nodeFuture .nodeIconWrap {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  color: rgba(255, 255, 255, 0.2);
+}
+.nodeFuture .nodeWeek  { color: var(--color-text-muted); opacity: 0.3; }
+.nodeFuture .nodeTitle { color: var(--color-text-muted); opacity: 0.35; }
+
+/* ── Right: detail card ──────────────────────────────────────────── */
+.detailWrapper {
+  position: relative;
+  min-height: 340px;
+  display: flex;
+  align-items: center;
+}
+
+.detailCard {
+  width: 100%;
+  background: rgba(13, 16, 53, 0.6);
+  border: 1px solid rgba(0, 159, 227, 0.15);
+  border-radius: 24px;
+  padding: 2.5rem;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow:
+    0 16px 48px rgba(1, 3, 29, 0.5),
+    0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Big background step number */
+.stepNum {
+  position: absolute;
+  top: -0.25rem;
+  right: 1.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 10vw, 8rem);
+  font-weight: 900;
+  color: rgba(0, 159, 227, 0.06);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Icon */
+.detailIconWrap {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: rgba(0, 159, 227, 0.1);
+  border: 1px solid rgba(0, 159, 227, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-sky);
+  margin-bottom: 1.5rem;
+}
+
+.detailIconGlow {
+  position: absolute;
+  inset: -8px;
+  border-radius: 20px;
+  background: radial-gradient(circle, rgba(0, 159, 227, 0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.detailWeek {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-sky);
+  opacity: 0.8;
+  margin-bottom: 0.6rem;
+}
+
+.detailTitle {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 800;
+  color: var(--color-text);
+  margin-bottom: 1rem;
+  line-height: 1.15;
+}
+
+.detailText {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  line-height: 1.75;
+  max-width: 480px;
+}
+
+/* Progress dots */
+.dots {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(0, 159, 227, 0.2);
+  transition: all 0.3s ease;
+}
+
+.dotActive {
+  background: var(--color-sky);
+  box-shadow: 0 0 8px rgba(0, 159, 227, 0.5);
+}
+
+/* ── Scroll hint ─────────────────────────────────────────────────── */
+.scrollHint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  opacity: 0.5;
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.scrollArrow {
+  font-size: 1rem;
+  color: var(--color-sky);
+}
+
+/* ── Responsive ──────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .scrollContainer {
+    height: auto;
+  }
+
+  .sticky {
+    position: static;
+    height: auto;
+    padding: var(--spacing-section) clamp(1.5rem, 5vw, 2.5rem);
+    gap: 2rem;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .scrollHint {
+    display: none;
+  }
+
+  .detailWrapper {
+    min-height: unset;
+  }
+}

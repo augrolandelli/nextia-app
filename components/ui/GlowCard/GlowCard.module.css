@@ -1,0 +1,23 @@
+/* GlowCard — CSS Modules replacement for the Tailwind classes
+   that were in the original spotlight-card.tsx                     */
+
+.card {
+  border-radius: 14px;          /* matches --radius: 14 */
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  box-shadow: 0 1rem 2rem -1rem rgba(0, 0, 0, 0.9);
+  padding: 1.5rem;
+  gap: 1rem;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  /* sizing handled by consumer via className or inline style */
+}
+
+/* The inner div required by data-glow pseudo-elements */
+.innerGlow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: 14px;
+}

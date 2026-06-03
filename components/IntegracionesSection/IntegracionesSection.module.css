@@ -1,0 +1,201 @@
+/* ─── IntegracionesSection ───────────────────────────────────────── */
+.section {
+  padding: var(--spacing-section) 0;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+  overflow: hidden;
+}
+
+.section.visible { opacity: 1; }
+
+.header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+  padding: 0 clamp(1.5rem, 5vw, 6rem);
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-sky);
+  border: 1px solid rgba(0, 159, 227, 0.3);
+  padding: 0.35em 1em;
+  border-radius: var(--radius-pill);
+  margin-bottom: 1.25rem;
+}
+
+.title {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 800;
+  color: var(--color-text);
+  margin-bottom: 1rem;
+}
+
+.accent {
+  background: linear-gradient(90deg, var(--color-sky) 0%, var(--color-blue) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  font-size: 1.05rem;
+  color: var(--color-text-muted);
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* ─── Carousel ───────────────────────────────────────────────────── */
+.carouselWrapper {
+  position: relative;
+  width: 100%;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 12%,
+    black 88%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 12%,
+    black 88%,
+    transparent 100%
+  );
+  margin-bottom: 3rem;
+}
+
+.track {
+  display: flex;
+  gap: 1.25rem;
+  width: max-content;
+  padding: 0.5rem 0;
+  animation: marquee 32s linear infinite;
+}
+
+.track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ─── Cards ──────────────────────────────────────────────────────── */
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  width: 120px;
+  height: 105px;
+  flex-shrink: 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 1.1rem 0.75rem;
+  cursor: default;
+  transition:
+    background var(--transition-base),
+    border-color var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+.card:hover {
+  background: rgba(13, 16, 53, 0.85);
+  border-color: color-mix(in srgb, var(--brand-color, var(--color-sky)) 40%, transparent);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--brand-color, var(--color-sky)) 18%, transparent);
+}
+
+/* ─── simple-icons SVG ───────────────────────────────────────────── */
+.logo {
+  width: 30px;
+  height: 30px;
+  fill: color-mix(in srgb, var(--brand-color, #ffffff) 55%, rgba(240,244,255,0.5));
+  transition: fill var(--transition-base);
+  flex-shrink: 0;
+}
+
+.card:hover .logo {
+  fill: var(--brand-color, var(--color-sky));
+}
+
+/* ─── Image (robotito) ───────────────────────────────────────────── */
+.logoImage {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.robotito {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  opacity: 0.75;
+  transition: opacity var(--transition-base), filter var(--transition-base);
+  filter: drop-shadow(0 0 0px transparent);
+}
+
+.card:hover .robotito {
+  opacity: 1;
+  filter: drop-shadow(0 0 8px rgba(0, 159, 227, 0.5));
+}
+
+/* ─── Custom SVG (Excel) ─────────────────────────────────────────── */
+.logoCustom {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.logoCustom svg {
+  width: 30px;
+  height: 30px;
+  fill: color-mix(in srgb, var(--brand-color, #217346) 55%, rgba(240,244,255,0.5));
+  transition: fill var(--transition-base);
+}
+
+.card:hover .logoCustom svg {
+  fill: var(--brand-color, #217346);
+}
+
+/* ─── Label ──────────────────────────────────────────────────────── */
+.name {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  text-align: center;
+  white-space: nowrap;
+  transition: color var(--transition-base);
+}
+
+.card:hover .name {
+  color: var(--color-text);
+}
+
+/* ─── Note ───────────────────────────────────────────────────────── */
+.note {
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  padding: 0 clamp(1.5rem, 5vw, 6rem);
+}
+
+.note strong {
+  color: var(--color-text);
+  font-weight: 600;
+}

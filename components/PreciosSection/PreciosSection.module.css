@@ -1,0 +1,286 @@
+/* ─── PreciosSection ─────────────────────────────────────────────── */
+.section {
+  padding: var(--spacing-section) clamp(1.5rem, 5vw, 6rem);
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+.section.visible { opacity: 1; }
+
+.header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-sky);
+  border: 1px solid rgba(0, 159, 227, 0.3);
+  padding: 0.35em 1em;
+  border-radius: var(--radius-pill);
+  margin-bottom: 1.25rem;
+}
+
+.title {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 800;
+  color: var(--color-text);
+  margin-bottom: 1rem;
+}
+
+.accent {
+  background: linear-gradient(90deg, var(--color-sky) 0%, var(--color-blue) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  font-size: 1.05rem;
+  color: var(--color-text-muted);
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* ── Arena ── */
+.arena {
+  position: relative;
+  border-radius: 24px;
+  padding: 3rem clamp(1.5rem, 4vw, 3rem);
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.cards {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+/* ── Card base ── */
+.card {
+  position: relative;
+  border-radius: var(--radius-card);
+  overflow: visible;
+}
+
+.cardMain {
+  border: 2px solid var(--color-sky);
+  background: rgba(13, 16, 53, 0.85);
+  backdrop-filter: blur(12px);
+  margin-top: 1.25rem;
+}
+
+.cardEnterprise {
+  border: 1px solid rgba(0, 159, 227, 0.25);
+  background: rgba(13, 16, 53, 0.6);
+  backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  margin-top: 1.25rem;
+}
+
+.popularBadge {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%) translateY(-50%);
+  background: linear-gradient(90deg, var(--color-blue), var(--color-sky));
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.35em 1.25em;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.cardInner {
+  padding: 2rem 1.75rem;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.planName {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--color-text);
+  margin-bottom: 0.5rem;
+}
+
+.planDesc {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  margin-bottom: 1.75rem;
+}
+
+/* ── Pricing numbers ── */
+.pricing {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+  flex-wrap: wrap;
+}
+
+.priceBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.priceAmount {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+  font-weight: 800;
+  background: linear-gradient(135deg, #fff 0%, var(--color-sky) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.pricePeriod {
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.priceDivider {
+  font-size: 1.5rem;
+  color: var(--color-text-muted);
+  opacity: 0.5;
+  margin-top: -4px;
+}
+
+/* ── Enterprise price ── */
+.enterprisePrice {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.enterprisePriceLabel {
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.enterprisePriceValue {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--color-text);
+}
+
+.enterprisePriceSub {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+/* ── Feature lists ── */
+.featureGroup {
+  margin-bottom: 1.25rem;
+}
+
+.featureGroupLabel {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: 0.6rem;
+}
+
+.featureList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.featureItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.85rem;
+  color: var(--color-text);
+  line-height: 1.5;
+}
+
+.check {
+  color: var(--color-sky);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.checkEnterprise {
+  color: rgba(0, 200, 150, 0.8);
+}
+
+/* ── CTAs ── */
+.ctaPrimary,
+.ctaSecondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.85rem 1.5rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  transition: all 0.25s ease;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.ctaPrimary {
+  background: linear-gradient(135deg, var(--color-sky) 0%, var(--color-blue) 100%);
+  color: #fff;
+  border: none;
+  box-shadow: 0 4px 20px rgba(0, 159, 227, 0.35);
+}
+
+.ctaPrimary:hover {
+  box-shadow: 0 6px 28px rgba(0, 159, 227, 0.55);
+  transform: translateY(-2px);
+}
+
+.ctaSecondary {
+  background: transparent;
+  color: var(--color-text);
+  border: 1px solid rgba(0, 159, 227, 0.35);
+}
+
+.ctaSecondary:hover {
+  border-color: var(--color-sky);
+  background: rgba(0, 159, 227, 0.06);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 700px) {
+  .cards { grid-template-columns: 1fr; }
+  .arena { padding: 2rem 1.25rem; }
+  .popularBadge { top: -1px; transform: translateX(-50%); }
+}

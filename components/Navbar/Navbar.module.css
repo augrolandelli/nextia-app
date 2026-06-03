@@ -1,0 +1,250 @@
+/* ─── Wrapper: sticky strip at the top ─────────────────────────── */
+.wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none; /* let clicks pass through the gap */
+}
+
+/* ─── The bubble itself ─────────────────────────────────────────── */
+.bubble {
+  pointer-events: all;
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+
+  /* pill shape */
+  border-radius: var(--radius-pill);
+  padding: 0 1.5rem;
+  height: 58px;
+  width: min(900px, calc(100vw - 2.5rem));
+
+  /* glass morphism on dark bg */
+  background: rgba(7, 9, 31, 0.55);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(0, 159, 227, 0.18);
+
+  /* floating shadow */
+  box-shadow:
+    0 4px 24px rgba(1, 3, 29, 0.6),
+    0 1px 0 rgba(255, 255, 255, 0.04) inset;
+
+  transition:
+    background var(--transition-base),
+    border-color var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+/* denser glass once user scrolls */
+.scrolled {
+  background: rgba(7, 9, 31, 0.80);
+  border-color: rgba(0, 159, 227, 0.28);
+  box-shadow:
+    0 8px 32px rgba(1, 3, 29, 0.75),
+    var(--glow-sky),
+    0 1px 0 rgba(255, 255, 255, 0.05) inset;
+}
+
+/* ─── Logo ──────────────────────────────────────────────────────── */
+.logo {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.logoImg {
+  height: 32px;
+  width: auto;
+  object-fit: contain;
+  filter: brightness(1.05);
+  transition: filter var(--transition-base);
+}
+
+.logo:hover .logoImg {
+  filter: brightness(1.2) drop-shadow(0 0 6px rgba(0, 159, 227, 0.6));
+}
+
+/* ─── Nav links ─────────────────────────────────────────────────── */
+.links {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  list-style: none;
+  margin-left: auto;
+}
+
+.link {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--radius-pill);
+  transition:
+    color var(--transition-base),
+    background var(--transition-base);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.link:hover {
+  color: var(--color-text);
+  background: rgba(0, 159, 227, 0.08);
+}
+
+/* ─── CTA button ────────────────────────────────────────────────── */
+.cta {
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+  padding: 0.55rem 1.25rem;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  white-space: nowrap;
+
+  background: linear-gradient(
+    135deg,
+    var(--color-sky) 0%,
+    var(--color-blue) 100%
+  );
+  box-shadow:
+    0 2px 12px rgba(0, 159, 227, 0.4),
+    0 1px 0 rgba(255,255,255,0.15) inset;
+
+  transition:
+    transform var(--transition-base),
+    box-shadow var(--transition-base),
+    filter var(--transition-base);
+}
+
+.cta:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 6px 20px rgba(0, 159, 227, 0.55),
+    0 1px 0 rgba(255,255,255,0.2) inset;
+  filter: brightness(1.1);
+}
+
+.cta:active {
+  transform: translateY(0);
+}
+
+/* ─── Hamburger (mobile) ────────────────────────────────────────── */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 36px;
+  height: 36px;
+  padding: 6px;
+  margin-left: auto;
+  background: none;
+  border: none;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: background var(--transition-base);
+}
+
+.hamburger:hover {
+  background: rgba(0, 159, 227, 0.1);
+}
+
+.bar {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--color-text);
+  border-radius: 2px;
+  transition: transform var(--transition-base), opacity var(--transition-base);
+  transform-origin: center;
+}
+
+.barOpen1 { transform: translateY(7px) rotate(45deg); }
+.barOpen2 { opacity: 0; transform: scaleX(0); }
+.barOpen3 { transform: translateY(-7px) rotate(-45deg); }
+
+/* ─── Mobile drawer ─────────────────────────────────────────────── */
+.drawer {
+  pointer-events: all;
+  width: min(900px, calc(100vw - 2.5rem));
+  margin-top: 8px;
+  padding: 1.25rem 1.5rem;
+  border-radius: 20px;
+  background: rgba(7, 9, 31, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 159, 227, 0.2);
+  box-shadow: 0 12px 40px rgba(1, 3, 29, 0.7);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.drawer ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.drawerLink {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  padding: 0.75rem 0.5rem;
+  border-bottom: 1px solid rgba(0, 159, 227, 0.07);
+  cursor: pointer;
+  transition: color var(--transition-base);
+}
+
+.drawerLink:hover {
+  color: var(--color-sky);
+}
+
+.drawerCta {
+  display: block;
+  text-align: center;
+  margin-top: 1rem;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--color-sky) 0%, var(--color-blue) 100%);
+  box-shadow: 0 2px 12px rgba(0, 159, 227, 0.4);
+  transition: filter var(--transition-base);
+}
+
+.drawerCta:hover {
+  filter: brightness(1.1);
+}
+
+/* ─── Responsive ────────────────────────────────────────────────── */
+@media (max-width: 700px) {
+  .links,
+  .cta {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+}

@@ -1,0 +1,104 @@
+/* ─── StatsSection ───────────────────────────────────────────────── */
+.section {
+  padding: 0 clamp(1.5rem, 5vw, 6rem);
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+.section.visible {
+  opacity: 1;
+}
+
+.line {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--color-border) 30%,
+    rgba(0, 159, 227, 0.3) 50%,
+    var(--color-border) 70%,
+    transparent 100%
+  );
+  margin-bottom: 3.5rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  max-width: 960px;
+  margin: 0 auto 3.5rem;
+}
+
+.stat {
+  text-align: center;
+  padding: 2rem 1rem;
+  position: relative;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease var(--delay, 0ms), transform 0.5s ease var(--delay, 0ms);
+}
+
+.visible .stat {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.stat::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 20%;
+  height: 60%;
+  width: 1px;
+  background: var(--color-border);
+}
+
+.stat:last-child::after { display: none; }
+
+.number {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.1em;
+  margin-bottom: 0.5rem;
+}
+
+.prefix {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  color: var(--color-sky);
+  font-weight: 700;
+}
+
+.value {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  background: linear-gradient(135deg, #fff 0%, var(--color-sky) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+
+.label {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.desc {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  opacity: 0.75;
+}
+
+@media (max-width: 640px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .stat:nth-child(2)::after { display: none; }
+}
