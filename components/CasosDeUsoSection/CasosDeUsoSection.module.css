@@ -123,7 +123,7 @@
 
 .detailHeader {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 1rem;
   margin-bottom: 2rem;
 }
@@ -139,16 +139,6 @@
   align-items: center;
   justify-content: center;
   color: var(--color-sky);
-}
-
-.detailTag {
-  font-family: var(--font-display);
-  font-size: 0.6rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--color-sky);
-  opacity: 0.7;
-  margin-bottom: 0.25rem;
 }
 
 .detailTitle {
@@ -219,4 +209,34 @@
     min-width: 120px;
     justify-content: center;
   }
+}
+
+/* ── Demo CTA ── */
+.ctaWrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 3rem;
+}
+
+.ctaPrimary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 2rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  background: linear-gradient(135deg, var(--color-sky) 0%, var(--color-blue) 100%);
+  color: #fff;
+  border: none;
+  box-shadow: 0 4px 20px rgba(0, 159, 227, 0.35);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+  cursor: pointer;
+}
+
+.ctaPrimary:hover {
+  box-shadow: 0 6px 28px rgba(0, 159, 227, 0.55);
+  transform: translateY(-2px);
 }

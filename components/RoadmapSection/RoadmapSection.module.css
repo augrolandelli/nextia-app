@@ -318,13 +318,10 @@
 
 /* ── Responsive ──────────────────────────────────────────────────── */
 @media (max-width: 768px) {
-  .scrollContainer {
-    height: auto;
-  }
-
   .sticky {
-    position: static;
-    height: auto;
+    position: sticky;
+    top: 0;
+    height: 100vh;
     padding: var(--spacing-section) clamp(1.5rem, 5vw, 2.5rem);
     gap: 2rem;
   }

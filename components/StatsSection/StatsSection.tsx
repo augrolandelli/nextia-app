@@ -18,10 +18,9 @@ const STATS: Stat[] = [
     description: 'Tu negocio nunca duerme',
   },
   {
-    prefix: '-',
-    value: '80%',
-    label: 'Tiempo de respuesta',
-    description: 'Menos espera, más conversiones',
+    value: '100%',
+    label: 'Consultas resueltas',
+    description: 'Sin intervención humana',
   },
   {
     prefix: '+',

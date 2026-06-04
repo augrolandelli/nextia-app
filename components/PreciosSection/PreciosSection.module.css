@@ -1,6 +1,6 @@
 /* ─── PreciosSection ─────────────────────────────────────────────── */
 .section {
-  padding: var(--spacing-section) clamp(1.5rem, 5vw, 6rem);
+  padding: var(--spacing-section) clamp(1.5rem, 5vw, 6rem) 1rem;
   opacity: 0;
   transition: opacity 0.7s ease;
 }
@@ -9,7 +9,7 @@
 
 .header {
   text-align: center;
-  margin-bottom: 4rem;
+  margin-bottom: 0;
 }
 
 .eyebrow {
@@ -127,72 +127,6 @@
   color: var(--color-text-muted);
   line-height: 1.6;
   margin-bottom: 1.75rem;
-}
-
-/* ── Pricing numbers ── */
-.pricing {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin-bottom: 1.75rem;
-  flex-wrap: wrap;
-}
-
-.priceBlock {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-}
-
-.priceAmount {
-  font-family: var(--font-display);
-  font-size: clamp(1.25rem, 2.5vw, 1.65rem);
-  font-weight: 800;
-  background: linear-gradient(135deg, #fff 0%, var(--color-sky) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.pricePeriod {
-  font-size: 0.72rem;
-  color: var(--color-text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-.priceDivider {
-  font-size: 1.5rem;
-  color: var(--color-text-muted);
-  opacity: 0.5;
-  margin-top: -4px;
-}
-
-/* ── Enterprise price ── */
-.enterprisePrice {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  margin-bottom: 1.75rem;
-}
-
-.enterprisePriceLabel {
-  font-size: 0.72rem;
-  color: var(--color-text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-.enterprisePriceValue {
-  font-family: var(--font-display);
-  font-size: 1.65rem;
-  font-weight: 800;
-  color: var(--color-text);
-}
-
-.enterprisePriceSub {
-  font-size: 0.8rem;
-  color: var(--color-text-muted);
 }
 
 /* ── Feature lists ── */

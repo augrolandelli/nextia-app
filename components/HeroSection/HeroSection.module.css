@@ -284,4 +284,8 @@
     max-width: 280px;
     width: 100%;
   }
+
+  .robotWrapper {
+    display: none;
+  }
 }

@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, ChevronDown } from 'lucide-react';
+import { ChevronDown, ArrowRight } from 'lucide-react';
 import styles from './HeroSection.module.css';
 
 export default function HeroSection(): React.ReactElement {
@@ -32,13 +32,9 @@ export default function HeroSection(): React.ReactElement {
 
         {/* CTAs */}
         <div className={styles.ctas}>
-          <Link href="#contacto" className={styles.ctaPrimary}>
-            Agendar demo
-            <ArrowRight size={16} strokeWidth={2.5} className={styles.ctaArrow} />
-          </Link>
-          <Link href="/casos-de-uso" className={styles.ctaSecondary}>
+          <Link href="/casos-de-uso" className={styles.ctaPrimary}>
             Ver casos de uso
-            <ChevronDown size={15} strokeWidth={2.5} className={styles.ctaChevron} />
+            <ArrowRight size={16} strokeWidth={2.5} className={styles.ctaArrow} />
           </Link>
         </div>
       </div>

@@ -57,12 +57,12 @@ export default function PreciosSection(): React.ReactElement {
       className={`${styles.section} ${visible ? styles.visible : ''}`}
     >
       <div className={styles.header}>
-        <span className={styles.eyebrow}>Inversión</span>
+        <span className={styles.eyebrow}>Planes</span>
         <h2 className={styles.title}>
-          Precio <span className={styles.accent}>transparente</span>
+          Nuestros <span className={styles.accent}>planes</span>
         </h2>
         <p className={styles.subtitle}>
-          Sin sorpresas. Sabés exactamente qué pagás y qué recibís.
+          Elegí el plan que mejor se adapta a tu negocio.
         </p>
       </div>
 
@@ -82,18 +82,6 @@ export default function PreciosSection(): React.ReactElement {
               <p className={styles.planDesc}>
                 Todo lo que necesitás para automatizar la atención de tu negocio.
               </p>
-
-              <div className={styles.pricing}>
-                <div className={styles.priceBlock}>
-                  <span className={styles.priceAmount}>USD 1.200</span>
-                  <span className={styles.pricePeriod}>implementación única</span>
-                </div>
-                <div className={styles.priceDivider}>+</div>
-                <div className={styles.priceBlock}>
-                  <span className={styles.priceAmount}>USD 200</span>
-                  <span className={styles.pricePeriod}>por mes</span>
-                </div>
-              </div>
 
               <div className={styles.featureGroup}>
                 <span className={styles.featureGroupLabel}>Implementación incluye:</span>
@@ -139,14 +127,6 @@ export default function PreciosSection(): React.ReactElement {
               <p className={styles.planDesc}>
                 Para negocios que necesitan soluciones a medida, múltiples asistentes o integraciones complejas.
               </p>
-
-              <div className={styles.enterprisePrice}>
-                <span className={styles.enterprisePriceLabel}>Precio</span>
-                <span className={styles.enterprisePriceValue}>A medida</span>
-                <span className={styles.enterprisePriceSub}>
-                  Cotización personalizada según alcance
-                </span>
-              </div>
 
               <div className={styles.featureGroup}>
                 <span className={styles.featureGroupLabel}>Escalá sin límites:</span>

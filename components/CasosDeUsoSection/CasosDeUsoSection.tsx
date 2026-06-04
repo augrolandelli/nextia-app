@@ -1,13 +1,12 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Sparkles, Smile, Heart, Brain, Leaf } from 'lucide-react';
+import { Sparkles, Smile, Heart, Brain, Leaf, MessageCircle } from 'lucide-react';
 import styles from './CasosDeUsoSection.module.css';
 
 interface Caso {
   icon: React.ElementType;
   nicho: string;
-  tag: string;
   problema: string;
   solucion: string;
   resultado: string;
@@ -17,7 +16,6 @@ const CASOS: Caso[] = [
   {
     icon: Sparkles,
     nicho: 'Centro de Estética',
-    tag: 'Prioridad Alta',
     problema:
       'Los fines de semana y fuera de horario se acumulan consultas sin responder. Las clientas reservan en otro centro antes de que se les conteste.',
     solucion:
@@ -27,7 +25,6 @@ const CASOS: Caso[] = [
   {
     icon: Smile,
     nicho: 'Clínica Odontológica',
-    tag: 'Prioridad Alta',
     problema:
       'El equipo pasa horas respondiendo las mismas preguntas: ¿atienden obras sociales? ¿cuánto sale una limpieza? ¿tienen turno el sábado?',
     solucion:
@@ -37,7 +34,6 @@ const CASOS: Caso[] = [
   {
     icon: Heart,
     nicho: 'Centro Médico Privado',
-    tag: 'Prioridad Alta',
     problema:
       'Los pacientes consultan por múltiples especialidades. Coordinar agendas manualmente genera errores, superposiciones y cancelaciones.',
     solucion:
@@ -47,7 +43,6 @@ const CASOS: Caso[] = [
   {
     icon: Brain,
     nicho: 'Psicólogo / Terapeuta',
-    tag: 'Prioridad Media',
     problema:
       'Responder consultas de nuevos pacientes interrumpe la jornada clínica y genera una carga emocional adicional fuera del horario.',
     solucion:
@@ -57,7 +52,6 @@ const CASOS: Caso[] = [
   {
     icon: Leaf,
     nicho: 'Nutricionista',
-    tag: 'Prioridad Media',
     problema:
       'Alta rotación de pacientes, muchas reprogramaciones y pacientes que no saben qué traer a la primera consulta.',
     solucion:
@@ -65,6 +59,11 @@ const CASOS: Caso[] = [
     resultado: 'Consultas mejor preparadas y menor tasa de ausentismo.',
   },
 ];
+
+const WHATSAPP_MSG = encodeURIComponent(
+  'Hola Nextia, me interesa automatizar la atención de mi negocio. Quiero agendar una demo.'
+);
+const WHATSAPP_URL = `https://wa.me/5491100000000?text=${WHATSAPP_MSG}`;
 
 export default function CasosDeUsoSection(): React.ReactElement {
   const ref = useRef<HTMLElement>(null);
@@ -122,7 +121,6 @@ export default function CasosDeUsoSection(): React.ReactElement {
               <Icon size={28} strokeWidth={1.5} />
             </span>
             <div>
-              <div className={styles.detailTag}>{caso.tag}</div>
               <h3 className={styles.detailTitle}>{caso.nicho}</h3>
             </div>
           </div>
@@ -144,7 +142,14 @@ export default function CasosDeUsoSection(): React.ReactElement {
 
           <div className={styles.detailGlow} aria-hidden="true" />
         </div>
-      </div>
-    </section>
+        </div>
+
+        <div className={styles.ctaWrapper}>
+          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={styles.ctaPrimary}>
+            <MessageCircle size={16} strokeWidth={2} />
+            Agendar una demo
+          </a>
+        </div>
+      </section>
   );
 }

@@ -4,6 +4,7 @@ import Navbar from '@/components/Navbar/Navbar';
 import Footer from '@/components/Footer/Footer';
 import MouseTracker from '@/components/MouseTracker/MouseTracker';
 import GlobalStarfield from '@/components/GlobalStarfield/GlobalStarfield';
+import WhatsAppButton from '@/components/WhatsAppButton/WhatsAppButton';
 
 export const metadata: Metadata = {
   title: 'Nextia — Soluciones Inteligentes',
@@ -25,6 +26,7 @@ export default function RootLayout({ children }: RootLayoutProps): React.ReactEl
         <Navbar />
         <main>{children}</main>
         <Footer />
+        <WhatsAppButton />
       </body>
     </html>
   );
